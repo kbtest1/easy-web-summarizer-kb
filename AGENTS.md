@@ -20,9 +20,9 @@ Every model call uses `llama3:instruct` at `http://127.0.0.1:11434`. Start ollam
 
 Three modules each hard-code these values: `app/summarizer.py`, `app/yt_summarizer.py`, and `app/translator.py`. Change the model or the URL in all three together.
 
-## Container
+## Dependency versions
 
-`docker build` succeeds. The built image exits at start: `requirements.txt` has no version pins, and current PyPI releases of `huggingface_hub` break the `gradio` import with `ImportError: cannot import name 'HfFolder'`. Do not debug that exit as an application defect.
+`requirements.txt` has no version pins, so a fresh install takes current PyPI releases. On Python 3.9 that is `huggingface_hub` 1.8.0, and `app/webui.py` stops at import with `ImportError: cannot import name 'HfFolder'`, because `gradio` 4.44.1 still imports `HfFolder`. On Python 3.12 that is `langchain` 1.5.2, and both entry points stop with `ModuleNotFoundError: No module named 'langchain.chains'`. `docker build` succeeds and the image exits for the first reason. Do not debug these as application defects; pin `huggingface_hub<1.0` to start the web UI on Python 3.9.
 
 ## Web UI
 
