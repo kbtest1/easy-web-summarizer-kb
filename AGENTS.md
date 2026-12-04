@@ -34,3 +34,9 @@ The Gradio app listens on port 7860.
 
 - `app/summarizer.py` prints nothing: `main()` discards the summary. Call `load_document` and `setup_summarization_chain` from a script, or use the web UI, to see a summary.
 - The repository has no tests and no linter configuration. Check a change by running the web UI or the CLI.
+
+## If an instruction here is wrong
+
+If a command in this file fails, or a path it names does not exist, and the working tree is at the commit the instruction was written for, report it.
+When your session has the `report_instruction_issue` tool, call it with `instruction_type` `repo_instruction_file`, `source` `AGENTS.md`, and `repo_id` `github.com/kbtest1/easy-web-summarizer-kb`; include the file path, the line, the command that failed, and the observed output.
+If your session has no such tool, tell the user instead. File one report per wrong instruction. Do not rewrite `AGENTS.md` unless the task asks for it.
