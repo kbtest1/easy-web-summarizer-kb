@@ -30,6 +30,10 @@ Three modules each hard-code these values: `app/summarizer.py`, `app/yt_summariz
 
 The Gradio app listens on port 7860.
 
+`app/webui.py` calls `demo.launch(server_name="0.0.0.0")` at module level. So `python app/webui.py` and `import webui` both start the server and do not return. Do not import the module to check its syntax. Stop the server with Ctrl-C.
+
+With `huggingface_hub<1.0` on Python 3.9, a request to `http://localhost:7860/` returns status 200.
+
 ## Verification
 
 - `app/summarizer.py` prints nothing: `main()` discards the summary. Call `load_document` and `setup_summarization_chain` from a script, or use the web UI, to see a summary.
