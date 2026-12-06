@@ -26,7 +26,7 @@ pip install -r requirements.txt
 To use the webpage summarizer, run the script from the command line, providing the URL of the document you wish to summarize:
 
 ```bash
-python summarizer.py -u "http://example.com/document"
+python app/summarizer.py -u "http://example.com/document"
 ```
 
 Replace `http://example.com/document` with the actual URL of the document you want to summarize.
@@ -48,7 +48,7 @@ docker build -t web_summarizer .
 docker run -p 7860:7860 web_summarizer
 
 # Run if you run ollama on host
-docker run -d --network='host' -p 7860:7860 web_summarizer
+docker run -d --network='host' web_summarizer
 ```
 
 
