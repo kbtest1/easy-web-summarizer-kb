@@ -26,7 +26,7 @@ Three modules each hard-code these values: `app/summarizer.py`, `app/yt_summariz
 
 ## Web UI
 
-`app/webui.py` imports `summarizer`, `translator`, and `yt_summarizer` as top-level modules. Start it as a script from the repository root. `python -m app.webui` fails with `ModuleNotFoundError: No module named 'summarizer'`.
+`app/webui.py` imports `summarizer`, `translator`, and `yt_summarizer` as top-level modules. Start it as a script from the repository root. With `huggingface_hub<1.0` installed, `python -m app.webui` fails with `ModuleNotFoundError: No module named 'summarizer'`. Without that pin, it fails earlier with the `HfFolder` `ImportError`.
 
 The Gradio app listens on port 7860.
 
